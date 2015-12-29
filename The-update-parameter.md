@@ -1,5 +1,9 @@
 On debian based systems fpm-fry issues this hint: `/var/lib/apt/lists is not empty, you could try to speed up builds with --update=never`. I have to be honest that this hint is not very obvious.
 
+## What does it do?
+
+`--update=never` tells fpm-fry not insert `apt-get --yes update` before it installs packages. This setting is very beneficial in some circumstances.
+
 ## Small excursion: Caching
 
 Docker relies heavily on caching build steps. Caching inherently has two possible problems: *false misses* and *false hits*.
@@ -20,7 +24,10 @@ This works if you define "works" by "not gives an error". However, this line is 
 
 But how bad is this? Well this depends heavily on the packages you install. The worst case is that the image contains outdated packages without you noticing it. Manual cache invalidation is not a solution to the problem because as I said you don't notice the problem.
 
-## How we solve this
+## We use `--update=never`
 
+We build our own base images whenever the package lists change ( and don't clean /var/lib/apt ). Before each package build we then pull the base image. This way the docker cache is automatically invalidated and a new clean image is build containing the correct packages. The system works quite well. None of our images contain an `apt-get update` and our build hosts never needed a manual cache invalidation. Logically we build all our packages with `--update=never`.
 
+## Why `--update=never` is not the default
 
+Very few docker base images are build like ours. So it's unlikely that this setting works for an arbitrary image. To make it easier for beginners to use fpm-fry we chose a working default which is to update but hint the user.
