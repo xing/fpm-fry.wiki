@@ -1,0 +1,1 @@
+The config plugin is used to customize which files are flagged as config files.
