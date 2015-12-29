@@ -26,7 +26,7 @@ But how bad is this? Well this depends heavily on the packages you install. The 
 
 ## We use `--update=never`
 
-We build our own base images whenever the package lists change ( and don't clean /var/lib/apt ). Before each package build we then pull the base image. This way the docker cache is automatically invalidated and a new clean image is build containing the correct packages. The system works quite well. None of our images contain an `apt-get update` and our build hosts never needed a manual cache invalidation. Logically we build all our packages with `--update=never`.
+We build our own base images whenever the package lists change ( and don't clean /var/lib/apt ). Before each package build we then pull the base image. This way the docker cache is properly invalidated and a new clean image is build containing the correct packages if needed. The system works quite well. None of our images contain an `apt-get update` and our build hosts never needed a manual cache invalidation. Logically we build all our packages with `--update=never`.
 
 ## Why `--update=never` is not the default
 
