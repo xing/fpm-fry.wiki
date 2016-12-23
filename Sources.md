@@ -2,7 +2,9 @@ Usually a package is build from some source files that are provided by an extern
 
 |type|description|documentation|
 |---|---|---|
-|archive|fetches and extracts various archives via https|[:->:](#Type-archive)
-|git|fetches source via git|
+|archive|fetches and extracts various archives via https|[link](#type-archive)
+|git|fetches source via git|[link](#type-git)
 
 ### Type archive
+
+### Type git
