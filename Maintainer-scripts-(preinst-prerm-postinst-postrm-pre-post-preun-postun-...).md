@@ -16,8 +16,8 @@ Let's be honest: writing maintainer scripts is tedious and error-prone. Furtherm
 There is also one plugin "script_helper" that wraps your script in the necessary boilerplate code for the different package managers.
 
 ```ruby
-# This will create the folder "/var/lib/foo" after a package is installed or upgraded.
 plugin 'script_helper' do
+  # This will create the folder "/var/lib/foo" after a package is installed or upgraded.
   after_install_or_upgrade "mkdir -p /var/lib/foo"
 end
 ```
@@ -34,6 +34,11 @@ Good luck. Fpm-fry gives you these methods for your recipe:
 - `after_remove`
 
 These methods add your script *directly* to the package. You can do there what ever you want.
+
+```ruby
+# Inserts the whole file as before_install.sh script
+before_install File.open('before_install.sh')
+```
 
 ## Further readings
 
